@@ -128,7 +128,7 @@
     </div>
 
     <div class="user-menu" id="userMenu">
-        <a href="{{ route('logout') }}" method="POST" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+        <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"> 
             <svg style="width:16px;height:16px;margin-right:8px;vertical-align:middle;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path d="M17 16l4-4m0 0l-4-4m4 4H7"></path>
                 <path d="M3 5v14"></path>
@@ -136,7 +136,11 @@
             Logout
         </a>
     </div>
-</div>
+
+    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
+        @csrf
+    </form>
+
             </div>
         </header>
 
